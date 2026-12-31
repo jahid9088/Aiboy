@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Cinzel', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #060202;
+    color: #fff5f3;
+    margin: 0;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-crimson-gradient {
+  background: linear-gradient(180deg, #fff2ef 0%, #ff3346 68%, #bd0917 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-hero-gradient {
+  background: linear-gradient(180deg, #ff6b70 0%, #ed1021 48%, #7c000d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@keyframes ember-rise {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.35;
+  }
+  85% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateY(-100vh) scale(0.75);
+    opacity: 0;
+  }
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes ball-pop {
+  0% {
+    transform: scale(0.45) rotate(-12deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes shockwave-ring {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.95);
+    opacity: 0;
+  }
+}
+
+@keyframes spin-orbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-orbit-reverse {
+  0% {
+    transform: rotate(360deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes fade-up-reveal {
+  0% {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-ember {
+  animation: ember-rise 9s infinite linear;
+}
+
+.animate-marquee {
+  animation: marquee-scroll 22s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-scroll-reverse 22s linear infinite;
+}
+
+.animate-ball-pop {
+  animation: ball-pop 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-shockwave {
+  animation: shockwave-ring 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-orbit {
+  animation: spin-orbit 1.1s linear infinite;
+}
+
+.animate-orbit-reverse {
+  animation: spin-orbit-reverse 0.85s linear infinite;
+}
+
+.animate-fade-up {
+  animation: fade-up-reveal 320ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+
+.crimson-card {
+  border: 1px solid #50111a;
+  background: linear-gradient(115deg, rgba(36, 7, 9, 0.65), rgba(14, 5, 5, 0.55));
+  position: relative;
+}
+
+.crimson-card::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 8%;
+  right: 8%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ff747d, #db0010, #ff9999, transparent);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ember,
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-ball-pop,
+  .animate-shockwave,
+  .animate-orbit,
+  .animate-orbit-reverse,
+  .animate-fade-up {
+    animation: none !important;
+  }
+}

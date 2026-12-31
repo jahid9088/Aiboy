@@ -1,0 +1,6 @@
+{
+  "name": "BDGWIN • FUN OWNER",
+  "description": "BDGWIN Elite Prediction Suite for instant Number (0-9) and Big/Small period predictions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
